@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072752-9108-HolevoShirokovPureStateFormationSupport",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ and $B$ be finite-dimensional complex Hilbert spaces of positive dimension. For every unit vector $\\psi\\in A\\otimes B$, put $P_\\psi=|\\psi\\rangle\\langle\\psi|$. Does there exist a Hermitian operator $W$ on $A\\otimes B$ such that\n$$\n\\operatorname{Tr}(WP_\\psi)=E_F(P_\\psi),\\qquad\n\\operatorname{Tr}(W\\sigma)\\le E_F(\\sigma)\n$$\nfor every density matrix $\\sigma$ on $A\\otimes B$? Here $E_F$ is the entanglement of formation. The two conditions say that the affine functional $\\sigma\\mapsto\\operatorname{Tr}(W\\sigma)$ supports $E_F$ at $P_\\psi$.",
+          "title": "Supporting affine functionals for entanglement of formation at finite-dimensional pure states",
+          "value": "A supporting affine functional gives a global lower bound for entanglement of formation that is exact at the chosen pure state. Its spectral diameter also bounds the decrease in entanglement of formation in terms of trace distance from that state."
+        },
+        "zh": {
+          "statement": "设 $A$ 和 $B$ 是维数为正的有限维复希尔伯特空间。对任意单位向量 $\\psi\\in A\\otimes B$，令 $P_\\psi=|\\psi\\rangle\\langle\\psi|$。是否存在 $A\\otimes B$ 上的厄米算子 $W$，使得下列等式成立，且下列不等式对 $A\\otimes B$ 上的每个密度矩阵 $\\sigma$ 都成立？\n$$\n\\operatorname{Tr}(WP_\\psi)=E_F(P_\\psi),\\qquad\n\\operatorname{Tr}(W\\sigma)\\le E_F(\\sigma)\n$$\n这里 $E_F$ 为纠缠形成量。这两个条件表示仿射泛函 $\\sigma\\mapsto\\operatorname{Tr}(W\\sigma)$ 在 $P_\\psi$ 处支撑 $E_F$。",
+          "title": "有限维纯态的纠缠形成量是否总有支撑仿射泛函？",
+          "value": "支撑仿射泛函在给定纯态处精确取到纠缠形成量，并在整个状态空间上给出下界。其算子的谱直径还可用于建立纠缠形成量相对于该纯态的迹距离下降界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. S. Holevo",
+          "M. E. Shirokov"
+        ],
+        "locator": "arXiv:2609.12667v3, §3.1, p. 5, first paragraph, the finite-dimensional question. See also §1, p. 3, Eq. (5), the paragraph after Eq. (7), and footnote 2.",
+        "path": "README.md",
+        "prior_credit": "Holevo and Shirokov pose the finite-dimensional question in §3.1. Their Proposition 2 and Remark 3 cover pure states with equal nonzero Schmidt coefficients of Schmidt rank at least two. The fixed TrureTuring declaration D5.S3.Quantum.PureState.PureStateFormationSupportingFunctional.result proves the assertion for every pure state in finite dimensions.",
+        "revision": "b6f9bc598b5f97e08df2c748071c11753769844b",
+        "sha256": "168a8feb35d7394a24cf24a057a18c1b1aedc9c5d453bf56b2ab2e791de41d5a"
+      },
+      "state": "preparing",
+      "target_digest": "7688190ca699e1bb154304a993970e123dc04c3b3e03edb7ef79cb3528ebc564"
+    }
+  }
 }
