@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Local dimensions equal to one are permitted, and product states and Schmidt-rank-deficient vectors are included without additional hypotheses.",
+      "clause": "dimensions-and-unit-vector",
+      "conclusion": "The target must produce a witness for every such triple of dimensions and unit vector. The witness may depend on the vector and the dimensions.",
+      "definitions": "Choosing orthonormal bases identifies each finite-dimensional complex Hilbert space with vectors indexed by Fin of its dimension and the tensor product with the Cartesian product index.",
+      "dependencies": "Fin and the matrix and complex dot product operations are supplied by Mathlib. The problem uses the standard finite-dimensional tensor-product basis.",
+      "hypotheses": "The two inequalities 1 ≤ a and 1 ≤ b encode positive local dimensions. The star dot product equal to one encodes the squared norm of the vector.",
+      "nonvacuity": "For any positive a and b a coordinate unit vector exists, so the unit-vector condition has instances for every dimension pair.",
+      "quantifiers": "Both local dimensions are universally quantified positive natural numbers, followed by every normalized complex bipartite vector.",
+      "scope_and_credit": "Section 3.1 page 5 expressly identifies the finite-dimensional bipartite pure-state question of Holevo and Shirokov. The broader wording on page 3 motivates it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No restriction on Schmidt rank or on zero coordinates is imposed. The definition also covers tensor products of dimension-one spaces.",
+      "clause": "rank-one-projector",
+      "conclusion": "The matrix used to evaluate the support functional and formation value represents precisely the pure density state Pψ.",
+      "definitions": "vecMulVec ψ (star ψ) has entry ψ_i conjugate(ψ_j), exactly the rank-one matrix of the bra-ket expression.",
+      "dependencies": "Matrix.vecMulVec and pointwise complex star implement the rank-one operator in the chosen orthonormal tensor basis.",
+      "hypotheses": "Unit normalization makes this matrix positive semidefinite of trace one. The target and ensemble mass constraints supply that normalization.",
+      "nonvacuity": "A standard coordinate unit vector has a rank-one diagonal projector, establishing a concrete allowed pure density state.",
+      "quantifiers": "The projector is defined for any vector, and the target applies it to each normalized chosen vector. Ensemble members use the same definition.",
+      "scope_and_credit": "Page 3 treats pure states as extreme points of the state space, and Eq. (18) on page 8 illustrates rank-one pure density operators in a special Schmidt case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular density matrices and rank-one density matrices satisfy the same state predicate. Full rank is unnecessary.",
+      "clause": "density-matrices",
+      "conclusion": "All admissible mixed and pure density matrices enter the global supporting inequality.",
+      "definitions": "The CStarMatrix order expresses positive semidefiniteness and Matrix.trace ρ = 1 imposes unit trace.",
+      "dependencies": "Mathlib supplies the complex matrix order and trace. The conversion CStarMatrix.ofMatrix.symm preserves the underlying entries.",
+      "hypotheses": "The subtype incorporates both state axioms without requiring strict positivity or a separately imposed rank condition.",
+      "nonvacuity": "A normalized rank-one projector provides a member of the state subtype in every positive dimension pair.",
+      "quantifiers": "The state subtype is available for any finite index type. The last target quantifier ranges over every member of the bipartite subtype.",
+      "scope_and_credit": "Section 2 page 4 gives the positive, unit-trace definition of quantum states used by the authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero eigenvalue term has value zero under the logarithm convention. Singular marginals and pure product marginals remain included.",
+      "clause": "marginal-entropy",
+      "conclusion": "The returned real marginal entropy is the pure-state cost appearing in Eq. (5) and the real equality at the chosen state.",
+      "definitions": "Summing entries P (i,k) (j,k) over the second index takes the partial trace over B. Negative real trace of ρ times CFC.log ρ is the eigenvalue sum −Σ λ ln λ.",
+      "dependencies": "Mathlib matrix trace and continuous functional calculus implement the spectral entropy. The archived upstream declaration uses the same natural-log convention.",
+      "hypotheses": "Normalization of the input vector ensures the marginal is positive semidefinite with trace one and its eigenvalues lie in the unit interval.",
+      "nonvacuity": "A coordinate product vector produces a rank-one marginal whose spectrum consists of one and zeros, giving zero entropy.",
+      "quantifiers": "The pure entropy is evaluated for arbitrary normalized pure vectors, including every vector in each finite ensemble.",
+      "scope_and_credit": "Page 2 Eq. (1) defines entropy with η(0)=0. Page 3 Eqs. (4) and (5) use the entropy of the A marginal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights and repeated states are permitted. N=0 has no ensemble since its weight sum is zero, so it contributes no admissible cost.",
+      "clause": "finite-ensemble",
+      "conclusion": "Every permitted ensemble has the prescribed density matrix as its barycenter and satisfies the conditions in the finite-dimensional convex roof.",
+      "definitions": "Weights are real, each pure matrix has squared entry norm sum one, and flattening its entries gives a unit bipartite vector.",
+      "dependencies": "The mass definition at lines 14–16 represents the squared Hilbert norm and projector at lines 10–12 represents each pure density state.",
+      "hypotheses": "The fields impose nonnegative weights, total weight one, normalized pure components and their weighted projector sum equal to R.",
+      "nonvacuity": "Finite-dimensional spectral decomposition supplies an ensemble for every density matrix. A pure state has a one-member ensemble of weight one.",
+      "quantifiers": "For every natural ensemble size N, the fields quantify over its finite index type. The roof takes all ensembles with the prescribed average.",
+      "scope_and_credit": "The finite-ensemble formula in Eq. (5), page 3, explicitly ranges over pure-state ensembles with the given average state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty ensemble types yield the top infimum and do not affect the roof of a valid density state. Zero-cost pure product states are admitted.",
+      "clause": "convex-roof",
+      "conclusion": "On density matrices the extended-real infimum is finite and agrees with the real convex roof defined in Eq. (5).",
+      "definitions": "Cost is the weighted sum of pure marginal entropies. Formation is the infimum of these costs in the nonnegative extended reals.",
+      "dependencies": "The finite ensemble and pureEntropy definitions supply each cost. ENNReal.ofReal preserves the nonnegative costs and their infimum.",
+      "hypotheses": "The ensemble constraints enforce a genuine probability ensemble averaging to R. Each marginal entropy and weight is nonnegative.",
+      "nonvacuity": "Spectral decomposition gives at least one finite-cost admissible ensemble for every density matrix, including the selected pure state.",
+      "quantifiers": "The infimum quantifies over all natural numbers N and every Ensemble N R. The cost sums over all Fin N components.",
+      "scope_and_credit": "Eq. (5), page 3, defines the finite-dimensional entanglement of formation. The more general measure-valued roof in Eq. (4) has the same finite-dimensional restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality also applies when the entropy vanishes, since the real equality retains the sign information at zero.",
+      "clause": "hermitian-witness-and-contact",
+      "conclusion": "The two equality conjuncts encode real contact at the marginal entropy and equality with formation of the chosen projector, preserving the exact real value.",
+      "definitions": "The trace of a product of Hermitian matrices is real. On trace-one density states every affine functional of this form is represented by a Hermitian matrix.",
+      "dependencies": "The projector and pureEntropy definitions supply the contact value. The formation definition and the real equality make the ENNReal conversion faithful.",
+      "hypotheses": "The chosen projector is a density state and W.IsHermitian ensures that the functional takes real values. The pure-state roof equals its marginal entropy.",
+      "nonvacuity": "The rank-one projector is an admissible density state. Its one-member ensemble has cost equal to its marginal entropy, and every positive-weight component of any pure-state decomposition has the same projector.",
+      "quantifiers": "For each fixed normalized ψ the target existentially quantifies one Hermitian matrix W. Its value at that same ψ is required to agree with formation.",
+      "scope_and_credit": "Page 3 footnote 2 states contact equality and the global support inequality. Page 5 states the finite-dimensional existence question. The upstream claim lines 41–49 gives this same strengthened encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative witness values map to zero under ENNReal.ofReal and already satisfy the original real inequality. Pure, mixed, singular and full-rank states are all included.",
+      "clause": "global-support",
+      "conclusion": "The witness value is at most formation of σ for all states, exactly the direction in footnote 2. The witness need not have a prescribed spectral diameter.",
+      "definitions": "CStarMatrix.ofMatrix.symm gives the underlying complex matrix of σ, while the real trace of W times that matrix evaluates the affine functional.",
+      "dependencies": "Hermiticity and the trace-one positive state predicate ensure a real affine value. The nonnegative finite convex roof justifies using ENNReal.ofReal.",
+      "hypotheses": "The state subtype requires positive semidefiniteness and trace one. Entanglement of formation is nonnegative, so the extended-real comparison is equivalent to the real lower bound.",
+      "nonvacuity": "Every normalized chosen projector is in the state domain, and spectral decompositions give finite roofs for all other density states.",
+      "quantifiers": "The universal σ quantifier is inside the existence of W. A single witness for ψ must work for every density matrix on the same tensor product.",
+      "scope_and_credit": "Page 3 footnote 2 supplies the all-state lower bound. Proposition 2 and Remark 3 prove a special uniform-positive-Schmidt-spectrum case, and page 13 asks a further sharp-constant question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4831ba093efcda7a43f9e52e1b8807d43e8e7349297cb3e3a218cc8313e596e8",
+  "repository": "lean4human/L4H-20261210-072752-9108-HolevoShirokovPureStateFormationSupport",
+  "reviewer_operation": "site-review-se0JIguyhZwg-MQc37AJlqu6776yeHusp68cfcqG_oQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen theorem represents the whole finite-dimensional existence question in Section 3.1, page 5. Page 3 Eq. (5) and footnote 2, page 2 Eq. (1), and page 4 state definition account for the domains, roof, entropy, contact and global support. Eight clauses attach exact frozen README excerpts to exact Target.lean fragments. The real contact equality and nonnegative extended-real lower bound preserve the original meaning including zero entropy. The authors prove a uniform-positive-Schmidt-spectrum special case, and the optimality questions on page 13 have separate coordinates.",
+  "source_digest": "168a8feb35d7394a24cf24a057a18c1b1aedc9c5d453bf56b2ab2e791de41d5a",
+  "target_id": "proposition"
+}
