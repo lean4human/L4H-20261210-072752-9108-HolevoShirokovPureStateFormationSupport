@@ -21,7 +21,7 @@ noncomputable def HolevoShirokovFormation.pureEntropy {a b : ℕ}
   let P := HolevoShirokovFormation.projector ψ
   let ρ : CStarMatrix (Fin a) (Fin a) ℂ :=
     CStarMatrix.ofMatrix (fun i j => ∑ k : Fin b, P (i, k) (j, k))
-  -(Matrix.trace (ρ * CFC.log ρ)).re
+  Neg.neg (Matrix.trace (ρ * CFC.log ρ)).re
 
 /-- A finite pure ensemble with average density matrix R. -/
 structure HolevoShirokovFormation.Ensemble {a b : ℕ} (N : ℕ)
