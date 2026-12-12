@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ and $B$ be finite-dimensional complex Hilbert spaces of positive dimension. For every unit vector $\\psi\\in A\\otimes B$, put $P_\\psi=|\\psi\\rangle\\langle\\psi|$.",
+      "id": "unit-pure-domain",
+      "lean_fragment": "  ∀ (a b : ℕ), 1 ≤ a → 1 ≤ b →\n    ∀ (ψ : Fin a × Fin b → ℂ), star ψ ⬝ᵥ ψ = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a Hermitian operator $W$ on $A\\otimes B$ such that",
+      "id": "hermitian-affine-witness",
+      "lean_fragment": "      ∃ W : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ,\n        W.IsHermitian ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Tr}(WP_\\psi)=E_F(P_\\psi)",
+      "id": "touching-equality",
+      "lean_fragment": "        (W * projector ψ).trace.re = pureEntropy ψ ∧\n        formation (projector ψ) = ENNReal.ofReal (W * projector ψ).trace.re ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Tr}(W\\sigma)\\le E_F(\\sigma)\n$$\nfor every density matrix $\\sigma$ on $A\\otimes B$?",
+      "id": "global-lower-bound",
+      "lean_fragment": "        ∀ σ : HolevoShirokovFormation.DensityState (Fin a × Fin b),\n          ENNReal.ofReal (W * CStarMatrix.ofMatrix.symm σ.val).trace.re ≤\n            formation (CStarMatrix.ofMatrix.symm σ.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is positive semidefinite with trace one.",
+      "id": "density-state",
+      "lean_fragment": "abbrev HolevoShirokovFormation.DensityState (n : Type) [Fintype n] [DecidableEq n] :=\n  {ρ : CStarMatrix n n ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p_i\\ge 0,\\ \\sum_i p_i=1,\\ \\sum_i p_iP_{\\phi_i}=\\sigma\\right\\},\n$$\nwhere the infimum ranges over finite ensembles of unit vectors $\\phi_i\\in A\\otimes B$ and $P_{\\phi_i}=|\\phi_i\\rangle\\langle\\phi_i|$.",
+      "id": "ensemble-constraints",
+      "lean_fragment": "structure HolevoShirokovFormation.Ensemble {a b : ℕ} (N : ℕ)\n    (R : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ) where\n  p : Fin N → ℝ\n  p_nonneg : ∀ i, 0 ≤ p i\n  p_sum : ∑ i, p i = 1\n  ψ : Fin N → {M : Matrix (Fin a) (Fin b) ℂ // HolevoShirokovFormation.mass M = 1}\n  average :\n    ∑ i, (p i : ℂ) • HolevoShirokovFormation.projector (fun x => (ψ i).val x.1 x.2) = R",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "E_F(\\sigma)=\\inf\\left\\{\\sum_i p_i S(\\operatorname{Tr}_B P_{\\phi_i}) :\np_i\\ge 0,\\ \\sum_i p_i=1,\\ \\sum_i p_iP_{\\phi_i}=\\sigma\\right\\},",
+      "id": "convex-roof-value",
+      "lean_fragment": "  ∑ i, e.p i * HolevoShirokovFormation.pureEntropy (fun x => (e.ψ i).val x.1 x.2)\n\n/-- Entanglement of formation is the infimum of the average marginal entropy. -/\nnoncomputable def HolevoShirokovFormation.formation {a b : ℕ}\n    (R : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ) : ENNReal :=\n  ⨅ N, ⨅ e : HolevoShirokovFormation.Ensemble N R, ENNReal.ofReal (HolevoShirokovFormation.cost e)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$S(R)=-\\sum_j\\lambda_j\\ln\\lambda_j$ is the von Neumann entropy, with eigenvalues $\\lambda_j$ of $R$ counted with multiplicity and $0\\ln 0=0$.",
+      "id": "marginal-entropy",
+      "lean_fragment": "noncomputable def HolevoShirokovFormation.pureEntropy {a b : ℕ}\n    (ψ : Fin a × Fin b → ℂ) : ℝ :=\n  let P := HolevoShirokovFormation.projector ψ\n  let ρ : CStarMatrix (Fin a) (Fin a) ℂ :=\n    CStarMatrix.ofMatrix (fun i j => ∑ k : Fin b, P (i, k) (j, k))\n  Neg.neg (Matrix.trace (ρ * CFC.log ρ)).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-84b4568407fbd7f2474ce08ebdc753e6e4e00f6c",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the existence of a Hermitian witness in all positive finite local dimensions. Its expectation equals the marginal entropy and the entanglement of formation at the chosen pure state. The same witness bounds entanglement of formation from below at every density matrix.",
+      "credit": "A. S. Holevo and M. E. Shirokov identify the unresolved finite dimensional question in the opening paragraph of Section Three point One. The introduction states the pure state hypothesis and defines support in Footnote Two. Proposition Two and Remark Three establish support for pure states with equal nonzero Schmidt coefficients and Schmidt rank at least two. Trureturing supplies a complete Lean proof for all finite dimensional bipartite pure states.",
+      "motivation": "A supporting affine functional determines entanglement of formation at the chosen pure state and gives a global lower bound. The spectral diameter of its representing operator also controls how fast entanglement of formation decreases with trace distance from that state.",
+      "statement": "Let $A$ and $B$ be finite-dimensional complex Hilbert spaces of positive dimension. For every unit vector $\\psi\\in A\\otimes B$, put $P_\\psi=|\\psi\\rangle\\langle\\psi|$. Does there exist a Hermitian operator $W$ on $A\\otimes B$ such that\n$$\n\\operatorname{Tr}(WP_\\psi)=E_F(P_\\psi),\\qquad\n\\operatorname{Tr}(W\\sigma)\\le E_F(\\sigma)\n$$\nfor every density matrix $\\sigma$ on $A\\otimes B$? Here $E_F$ is the entanglement of formation. The two conditions say that the affine functional $\\sigma\\mapsto\\operatorname{Tr}(W\\sigma)$ supports $E_F$ at $P_\\psi$.",
+      "title": "Supporting affine functionals for entanglement of formation at finite-dimensional pure states"
+    },
+    "zh": {
+      "contribution": "形式化目标覆盖两个局部空间的任意正有限维数，要求对每个单位纯态构造一个厄米见证。该见证在给定纯态处的期望同时等于边缘熵和纠缠形成量，并在每个密度矩阵上给出全局下界。",
+      "credit": "A. S. Holevo 与 M. E. Shirokov 在第三点一节首段明确陈述有限维未决问题，引言陈述纯态猜想并在脚注二规定支撑的含义。命题二和注三证明了非零施密特系数相等且施密特秩至少为二时的支撑性质。Trureturing 提供了覆盖所有有限维双体纯态的完整 Lean 证明。",
+      "motivation": "支撑仿射泛函在给定纯态处精确给出纠缠形成量，并为整个双体状态空间提供下界。相应厄米算子的谱直径还控制纠缠形成量随态的迹距离下降的幅度。",
+      "statement": "设 $A$ 和 $B$ 是维数为正的有限维复希尔伯特空间。对任意单位向量 $\\psi\\in A\\otimes B$，令 $P_\\psi=|\\psi\\rangle\\langle\\psi|$。是否存在 $A\\otimes B$ 上的厄米算子 $W$，使得下列等式成立，且下列不等式对 $A\\otimes B$ 上的每个密度矩阵 $\\sigma$ 都成立？\n$$\n\\operatorname{Tr}(WP_\\psi)=E_F(P_\\psi),\\qquad\n\\operatorname{Tr}(W\\sigma)\\le E_F(\\sigma)\n$$\n这里 $E_F$ 为纠缠形成量。这两个条件表示仿射泛函 $\\sigma\\mapsto\\operatorname{Tr}(W\\sigma)$ 在 $P_\\psi$ 处支撑 $E_F$。",
+      "title": "有限维纯态的纠缠形成量是否总有支撑仿射泛函？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072752-9108-HolevoShirokovPureStateFormationSupport",
+  "review_scope": {
+    "boundary_cases": "Local dimension one, product states, zero eigenvalues, and zero ensemble weights are permitted. The empty ensemble cannot meet the normalization requirement.",
+    "correspondence": {
+      "conclusion": "For every selected pure state there exists a Hermitian witness that touches the formation value there and underestimates formation for every joint density matrix. Its expectation at the selected pure state also equals the marginal entropy.",
+      "correspondence": "Orthonormal bases identify vectors and operators with finite indexed entries. The Hermitian trace pairing realizes an affine functional on trace one states because a scalar multiple of the identity absorbs the affine constant. The finite ensembles and entropy definitions agree in these coordinates.",
+      "definitions": "Finite dimensional entanglement of formation is the infimum of the average marginal entropy over finite pure ensembles of the given average. The entropy uses the natural logarithm and gives zero contribution to a zero eigenvalue.",
+      "hypotheses": "Both local Hilbert spaces are complex and finite with positive dimensions. The selected joint vector has squared norm one. The states in the universal lower bound are positive semidefinite and have trace one.",
+      "reviewer": "site-review-VHDXUjjIduNSAML2MWUZm8rwqrHLNb0VKdHxtnZnYpI",
+      "scope": "The proposition covers the full finite dimensional question explicitly stated in Section Three point One. Proposition Two and Remark Three solve the equal coefficient case of Schmidt rank at least two. The open question on page Thirteen asks about the optimal constants in the two trace distance bounds, with the paper also giving a formulation in terms of a strictly smaller spectral diameter.",
+      "source_statement": "The opening paragraph of Section Three point One on page Five identifies the existence of affine support at every pure state of a finite dimensional composite quantum system as unresolved in Reference Eight. The introduction states the general pure bipartite hypothesis, and Footnote Two fixes equality at the chosen state and the lower bound at every state."
+    },
+    "dependencies": "Finite matrix order, rank one matrices, trace, finite sums, and continuous functional calculus for the logarithm come from Mathlib. The target defines its own finite convex roof.",
+    "domains": "The two local dimensions range independently over positive natural numbers. Joint vectors are complex functions on pairs of local basis indices. Joint density operators are positive semidefinite complex matrices of trace one.",
+    "nonvacuity": "Every allowed pair of dimensions has a joint unit basis vector. Every such vector defines a trace one projection with a singleton ensemble. Every joint density matrix also has a finite spectral ensemble.",
+    "preparer": "site-publication-84b4568407fbd7f2474ce08ebdc753e6e4e00f6c",
+    "reviewer": "site-review-VHDXUjjIduNSAML2MWUZm8rwqrHLNb0VKdHxtnZnYpI",
+    "source_sha256": "b4d1ec38d5136c99f962ee1f374191abf73ed645e36e7620b3cd53d6153d76ff",
+    "target_digest": "a9269ef4bb2983b6c96dc707d890b40f629737ec3666f6f0bc5350d3b7811b51"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. S. Holevo",
+      "M. E. Shirokov"
+    ],
+    "locator": "arXiv:2609.12667v3, §3.1, p. 5, first paragraph, the finite-dimensional question. See also §1, p. 3, Eq. (5), the paragraph after Eq. (7), and footnote 2.",
+    "path": "README.md",
+    "prior_credit": "Holevo and Shirokov pose the finite-dimensional question in §3.1. Their Proposition 2 and Remark 3 cover pure states with equal nonzero Schmidt coefficients of Schmidt rank at least two. The fixed TrureTuring declaration D5.S3.Quantum.PureState.PureStateFormationSupportingFunctional.result proves the assertion for every pure state in finite dimensions.",
+    "revision": "84b4568407fbd7f2474ce08ebdc753e6e4e00f6c",
+    "sha256": "b4d1ec38d5136c99f962ee1f374191abf73ed645e36e7620b3cd53d6153d76ff"
+  },
+  "source_digest": "b4d1ec38d5136c99f962ee1f374191abf73ed645e36e7620b3cd53d6153d76ff",
+  "sources": {
+    "README.md": {
+      "sha256": "b4d1ec38d5136c99f962ee1f374191abf73ed645e36e7620b3cd53d6153d76ff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators CStarAlgebra ComplexOrder MatrixOrder\n\n/-- A density matrix is positive semidefinite and has trace one. -/\nabbrev HolevoShirokovFormation.DensityState (n : Type) [Fintype n] [DecidableEq n] :=\n  {ρ : CStarMatrix n n ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\nnoncomputable def HolevoShirokovFormation.projector {n : Type} [Fintype n]\n    (ψ : n → ℂ) : Matrix n n ℂ :=\n  vecMulVec ψ (star ψ)\n\nnoncomputable def HolevoShirokovFormation.mass {a b : ℕ}\n    (M : Matrix (Fin a) (Fin b) ℂ) : ℝ :=\n  ∑ i, ∑ j, Complex.normSq (M i j)\n\n/-- Entropy of the marginal obtained by tracing out the second subsystem. -/\nnoncomputable def HolevoShirokovFormation.pureEntropy {a b : ℕ}\n    (ψ : Fin a × Fin b → ℂ) : ℝ :=\n  let P := HolevoShirokovFormation.projector ψ\n  let ρ : CStarMatrix (Fin a) (Fin a) ℂ :=\n    CStarMatrix.ofMatrix (fun i j => ∑ k : Fin b, P (i, k) (j, k))\n  Neg.neg (Matrix.trace (ρ * CFC.log ρ)).re\n\n/-- A finite pure ensemble with average density matrix R. -/\nstructure HolevoShirokovFormation.Ensemble {a b : ℕ} (N : ℕ)\n    (R : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ) where\n  p : Fin N → ℝ\n  p_nonneg : ∀ i, 0 ≤ p i\n  p_sum : ∑ i, p i = 1\n  ψ : Fin N → {M : Matrix (Fin a) (Fin b) ℂ // HolevoShirokovFormation.mass M = 1}\n  average :\n    ∑ i, (p i : ℂ) • HolevoShirokovFormation.projector (fun x => (ψ i).val x.1 x.2) = R\n\nnoncomputable def HolevoShirokovFormation.cost {a b N : ℕ}\n    {R : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ}\n    (e : HolevoShirokovFormation.Ensemble N R) : ℝ :=\n  ∑ i, e.p i * HolevoShirokovFormation.pureEntropy (fun x => (e.ψ i).val x.1 x.2)\n\n/-- Entanglement of formation is the infimum of the average marginal entropy. -/\nnoncomputable def HolevoShirokovFormation.formation {a b : ℕ}\n    (R : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ) : ENNReal :=\n  ⨅ N, ⨅ e : HolevoShirokovFormation.Ensemble N R, ENNReal.ofReal (HolevoShirokovFormation.cost e)\n\nopen HolevoShirokovFormation (projector pureEntropy formation)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (a b : ℕ), 1 ≤ a → 1 ≤ b →\n    ∀ (ψ : Fin a × Fin b → ℂ), star ψ ⬝ᵥ ψ = 1 →\n      ∃ W : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ,\n        W.IsHermitian ∧\n        (W * projector ψ).trace.re = pureEntropy ψ ∧\n        formation (projector ψ) = ENNReal.ofReal (W * projector ψ).trace.re ∧\n        ∀ σ : HolevoShirokovFormation.DensityState (Fin a × Fin b),\n          ENNReal.ofReal (W * CStarMatrix.ofMatrix.symm σ.val).trace.re ≤\n            formation (CStarMatrix.ofMatrix.symm σ.val)\n",
+    "state": "preparing",
+    "target_digest": "a9269ef4bb2983b6c96dc707d890b40f629737ec3666f6f0bc5350d3b7811b51"
+  },
+  "target_id": "proposition"
+}
