@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One dimensional local spaces and vectors with vanishing entries lie inside the quantifiers.",
+      "clause": "unit-pure-domain",
+      "conclusion": "Witness existence is required for each such unit vector and its fixed rank one projection.",
+      "definitions": "The finite index pairs give a tensor product basis, in which the star dot product is the squared norm and the outer product gives the pure projection.",
+      "dependencies": "Finite index types and complex star, dot product, and vector outer product implement the coordinate Hilbert space operations.",
+      "hypotheses": "Each local dimension is at least one, and the joint vector has squared norm one.",
+      "nonvacuity": "Each allowed local index set contains a basis index, so a joint unit basis vector is available.",
+      "quantifiers": "Both positive local dimensions and then every joint vector subject to unit norm are quantified universally.",
+      "scope_and_credit": "The opening paragraph of Section Three point One on page Five explicitly sets this finite dimensional domain and quantifies over every pure state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same Hermitian condition applies to every positive joint dimension, and the witness may be singular.",
+      "clause": "hermitian-affine-witness",
+      "conclusion": "One Hermitian matrix supplies both the touching equality and the global lower bound.",
+      "definitions": "Self adjoint operators represent real affine functionals by the trace pairing. Adding a scalar identity absorbs an affine constant on trace one states.",
+      "dependencies": "Mathlib supplies the conjugate transpose, Hermitian predicate, matrix multiplication and trace.",
+      "hypotheses": "The witness acts on the same joint Hilbert space as the chosen pure vector.",
+      "nonvacuity": "Zero and identity matrices belong to the Hermitian class in every allowed dimension, and the support clauses constrain the witness further.",
+      "quantifiers": "One matrix is chosen after the pure state and before the universal quantifier over comparison states.",
+      "scope_and_credit": "Equation Six and the paragraph immediately following it give the Hermitian trace form of a supporting affine functional. The existence question for each finite dimensional pure state is stated in Section Three point One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A product state can have entropy zero, and the real equality still fixes the exact expectation in that case.",
+      "clause": "touching-equality",
+      "conclusion": "The expectation equals the marginal entropy as a real number and formation at the pure projection after passage to extended nonnegative reals.",
+      "definitions": "The finite convex roof at a pure state is its marginal entropy because every positive weight in a rank one ensemble represents that same projection.",
+      "dependencies": "The projector, partial trace, entropy, convex roof and real to extended nonnegative real map give the two displayed target equalities.",
+      "hypotheses": "The pure vector has unit norm and the witness is Hermitian, so its expectation is real.",
+      "nonvacuity": "A singleton ensemble realizes the pure projection, and any other pure ensemble of it has exactly the same average entropy.",
+      "quantifiers": "The two equalities refer to the same witness and the same pure state selected by the preceding quantifiers.",
+      "scope_and_credit": "Footnote Two on page Three explicitly requires equality at the chosen state. The real equality records the marginal entropy value of the pure state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound includes mixed, pure and singular comparison states, and negative witness values satisfy it against nonnegative formation.",
+      "clause": "global-lower-bound",
+      "conclusion": "The witness value is less than or equal to entanglement of formation at every density matrix.",
+      "definitions": "Hermitian products have real trace. Comparison with a nonnegative formation value is equivalent before and after clipping the real expectation at zero.",
+      "dependencies": "The density subtype supplies the underlying comparison matrix and the target formation definition supplies the bound.",
+      "hypotheses": "The comparison state is positive semidefinite with trace one and the witness is Hermitian.",
+      "nonvacuity": "The selected pure projection is an admissible comparison state in the universal domain.",
+      "quantifiers": "All density states in the same joint space are quantified after the selection of the single witness.",
+      "scope_and_credit": "Footnote Two on page Three explicitly requires a lower bound on entanglement of formation at every state in the joint state space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular positive semidefinite states and rank one projections are included.",
+      "clause": "density-state",
+      "conclusion": "The subtype admits precisely the density matrices quantified by the manuscript.",
+      "definitions": "Nonnegativity in the complex matrix order expresses positive semidefiniteness and the ordinary trace is one.",
+      "dependencies": "The matrix order on the C star matrix wrapper supplies the nonnegativity predicate and the finite diagonal sum gives the trace.",
+      "hypotheses": "The ambient type carries finite indexing and decidable equality for the finite matrix operations.",
+      "nonvacuity": "A joint unit basis vector defines a positive semidefinite rank one matrix of trace one.",
+      "quantifiers": "All comparison states are taken from this subtype in the fixed joint dimension.",
+      "scope_and_credit": "This is the density state convention of the source paper, recorded in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A weight may vanish. A length zero ensemble cannot satisfy the weight normalization.",
+      "clause": "ensemble-constraints",
+      "conclusion": "Each candidate is a finite pure ensemble of the same prescribed average state.",
+      "definitions": "The coefficient matrix mass is the sum of the squared complex norms of its entries, so mass one identifies a joint unit vector.",
+      "dependencies": "The rank one construction, complex scalar multiplication, and finite sums define the ensemble average.",
+      "hypotheses": "Weights are real and nonnegative, sum to one, and their weighted pure projections average to the given matrix.",
+      "nonvacuity": "Every density matrix has a spectral decomposition whose eigenvalues are admissible weights of normalized eigenvectors.",
+      "quantifiers": "For each finite length, all weights and pure coefficient vectors meeting the average condition are considered.",
+      "scope_and_credit": "This is the finite pure ensemble domain specified in Equation Five of the authors’ paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each ensemble cost is a finite nonnegative real. An empty ensemble fiber contributes the top element to the inner infimum.",
+      "clause": "convex-roof-value",
+      "conclusion": "Formation is the infimum of the weighted marginal entropies, as in the source definition.",
+      "definitions": "The cost sums the entropies of the first subsystem marginals with the real weights. The extended nonnegative real map applies to this whole cost.",
+      "dependencies": "The entropy and finite sums define cost, and the extended nonnegative real lattice infimum allows a uniform definition across lengths.",
+      "hypotheses": "The pure members and their assigned weights satisfy the normalization and averaging conditions.",
+      "nonvacuity": "A spectral ensemble provides a finite cost for every density matrix, so the overall infimum is finite.",
+      "quantifiers": "The two infima range over every finite length and every admissible ensemble with the prescribed average.",
+      "scope_and_credit": "Equation Five supplies the finite dimensional convex roof used throughout the source and in the frozen goal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues give zero summands. A marginal of dimension one has sole eigenvalue one and entropy zero.",
+      "clause": "marginal-entropy",
+      "conclusion": "The entropy is the negative sum of eigenvalues times their natural logarithms, with zero terms for the kernel.",
+      "definitions": "The partial trace sums over the second subsystem. The natural logarithm functional calculus and negative trace give the eigenvalue sum with multiplicity.",
+      "dependencies": "Mathlib finite sums and the logarithm functional calculus give the partial trace and entropy. The pinned upstream entropy expansion confirms the spectral form.",
+      "hypotheses": "The input pure vector has unit norm, so the marginal is positive semidefinite with trace one.",
+      "nonvacuity": "A joint unit basis vector has a trace one marginal and is included in the entropy domain.",
+      "quantifiers": "Entropy is evaluated at the first subsystem marginal of each admissible joint pure state.",
+      "scope_and_credit": "Equation One gives the entropy convention and Equation Five uses the first subsystem marginal.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1e066961165ae9f65f4afe9449ca0c9dd1bd9de8682e59fb3f07dd7cd83878b7",
+  "repository": "lean4human/L4H-20261210-072752-9108-HolevoShirokovPureStateFormationSupport",
+  "reviewer_operation": "site-review-VHDXUjjIduNSAML2MWUZm8rwqrHLNb0VKdHxtnZnYpI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening paragraph of Section Three point One on page Five states the finite dimensional problem for every pure state. The general pure state hypothesis appears after Equation Seven, and Footnote Two specifies equality at the chosen state and a lower bound at every density state. Equation Five gives the convex roof over finite pure ensembles with the prescribed average, and Equation One gives the natural logarithm entropy with zero contribution from zero eigenvalues. Section Two gives the positive unit trace state domain. Orthonormal bases identify the joint Hilbert space with complex vectors on pairs of finite indices, and a scalar identity absorbs any affine constant on the trace one hyperplane. The target chooses a single Hermitian witness after the unit pure vector and before all comparison states. At a pure state the convex roof equals its marginal entropy, since all positive weight ensemble members represent the same rank one projector. The real equality preserves the trace value at that state, and the extended nonnegative real inequality is equivalent to the real inequality against nonnegative formation. The affirmative target therefore covers the entire finite dimensional question as stated. The two trace distance optimality clauses on page Thirteen concern the specific states in Equation Eighteen.",
+  "source_digest": "b4d1ec38d5136c99f962ee1f374191abf73ed645e36e7620b3cd53d6153d76ff",
+  "target_id": "proposition"
+}
