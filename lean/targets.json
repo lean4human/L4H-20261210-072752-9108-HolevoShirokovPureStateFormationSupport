@@ -24,6 +24,30 @@
           "value": "支撑仿射泛函在给定纯态处精确取到纠缠形成量，并在整个状态空间上给出下界。其算子的谱直径还可用于建立纠缠形成量相对于该纯态的迹距离下降界。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one, product vectors, zero Schmidt coefficients, zero ensemble weights, repeated ensemble components and singular density matrices are permitted. Empty ensembles cannot satisfy total weight one. Entropy at zero eigenvalues uses the natural-log zero convention.",
+        "correspondence": {
+          "conclusion": "For each vector there exists one W with real contact equal to its marginal entropy, equality with the formation value, and an affine lower bound on every density state.",
+          "correspondence": "Choosing orthonormal bases gives the Fin a × Fin b representation. Partial trace over B supplies the A marginal. The finite roof is nonnegative and finite on density matrices, so its ENNReal encoding preserves the real lower-bound comparison and the additional real contact equality preserves exactness.",
+          "definitions": "Eq. (1) on page 2 and Eq. (5) on page 3 define entropy and the finite convex roof. Section 2 page 4 defines the state space. The frozen target explicitly implements each definition as matrix operations and finite probability ensembles.",
+          "hypotheses": "Both Hilbert spaces are finite-dimensional and nonzero. The vector is normalized. W is Hermitian and the quantified test states are positive semidefinite of trace one.",
+          "reviewer": "site-review-se0JIguyhZwg-MQc37AJlqu6776yeHusp68cfcqG_oQ",
+          "scope": "This is the finite-dimensional question specifically stated on page 5. The broader infinite-dimensional discussion on page 3 and optimal spectral diameter and trace-distance constants on page 13 are distinct scope. The source establishes the special family in Proposition 2 and Remark 3.",
+          "source_statement": "The first paragraph of Section 3.1 on page 5 asks for existence of a supporting affine functional at every finite-dimensional bipartite pure state. Page 3 footnote 2 gives its contact equality and global lower bound."
+        },
+        "dependencies": "The target imports Mathlib and defines the matrix projector, marginal, finite ensemble, entropy and infimum directly. The proposed proof cites the pinned upstream claim via a two-way cost-preserving ensemble conversion. Formal target elaboration and proof checking are delegated to server and topic CI.",
+        "domains": "Complex finite-dimensional bipartite Hilbert spaces, unit vectors, Hermitian matrices, positive semidefinite trace-one matrices, real probability weights and finite ensemble lengths are represented explicitly.",
+        "evidence": {
+          "audit_sha256": "fec9dc1e26159f7ee0361679fc914bab06e2e08a9f5fc9f7a3fcc5ba6bf44bcc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4831ba093efcda7a43f9e52e1b8807d43e8e7349297cb3e3a218cc8313e596e8"
+        },
+        "nonvacuity": "Positive dimensions admit coordinate unit vectors. Their projectors are density matrices. Spectral decomposition gives a finite ensemble for any density matrix, and a pure projector admits a single-element ensemble. Thus all quantified domains and roof values have the intended mathematical meaning.",
+        "preparer": "site-publication-b6f9bc598b5f97e08df2c748071c11753769844b",
+        "reviewer": "site-review-se0JIguyhZwg-MQc37AJlqu6776yeHusp68cfcqG_oQ",
+        "source_sha256": "168a8feb35d7394a24cf24a057a18c1b1aedc9c5d453bf56b2ab2e791de41d5a",
+        "target_digest": "7688190ca699e1bb154304a993970e123dc04c3b3e03edb7ef79cb3528ebc564"
+      },
       "source": {
         "authors": [
           "A. S. Holevo",
@@ -35,7 +59,7 @@
         "revision": "b6f9bc598b5f97e08df2c748071c11753769844b",
         "sha256": "168a8feb35d7394a24cf24a057a18c1b1aedc9c5d453bf56b2ab2e791de41d5a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7688190ca699e1bb154304a993970e123dc04c3b3e03edb7ef79cb3528ebc564"
     }
   }
