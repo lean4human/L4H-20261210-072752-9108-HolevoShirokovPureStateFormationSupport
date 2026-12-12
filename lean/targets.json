@@ -24,6 +24,30 @@
           "value": "支撑仿射泛函在给定纯态处精确取到纠缠形成量，并在整个状态空间上给出下界。其算子的谱直径还可用于建立纠缠形成量相对于该纯态的迹距离下降界。"
         }
       },
+      "review": {
+        "boundary_cases": "Local dimension one, product states, zero eigenvalues, and zero ensemble weights are permitted. The empty ensemble cannot meet the normalization requirement.",
+        "correspondence": {
+          "conclusion": "For every selected pure state there exists a Hermitian witness that touches the formation value there and underestimates formation for every joint density matrix. Its expectation at the selected pure state also equals the marginal entropy.",
+          "correspondence": "Orthonormal bases identify vectors and operators with finite indexed entries. The Hermitian trace pairing realizes an affine functional on trace one states because a scalar multiple of the identity absorbs the affine constant. The finite ensembles and entropy definitions agree in these coordinates.",
+          "definitions": "Finite dimensional entanglement of formation is the infimum of the average marginal entropy over finite pure ensembles of the given average. The entropy uses the natural logarithm and gives zero contribution to a zero eigenvalue.",
+          "hypotheses": "Both local Hilbert spaces are complex and finite with positive dimensions. The selected joint vector has squared norm one. The states in the universal lower bound are positive semidefinite and have trace one.",
+          "reviewer": "site-review-VHDXUjjIduNSAML2MWUZm8rwqrHLNb0VKdHxtnZnYpI",
+          "scope": "The proposition covers the full finite dimensional question explicitly stated in Section Three point One. Proposition Two and Remark Three solve the equal coefficient case of Schmidt rank at least two. The open question on page Thirteen asks about the optimal constants in the two trace distance bounds, with the paper also giving a formulation in terms of a strictly smaller spectral diameter.",
+          "source_statement": "The opening paragraph of Section Three point One on page Five identifies the existence of affine support at every pure state of a finite dimensional composite quantum system as unresolved in Reference Eight. The introduction states the general pure bipartite hypothesis, and Footnote Two fixes equality at the chosen state and the lower bound at every state."
+        },
+        "dependencies": "Finite matrix order, rank one matrices, trace, finite sums, and continuous functional calculus for the logarithm come from Mathlib. The target defines its own finite convex roof.",
+        "domains": "The two local dimensions range independently over positive natural numbers. Joint vectors are complex functions on pairs of local basis indices. Joint density operators are positive semidefinite complex matrices of trace one.",
+        "evidence": {
+          "audit_sha256": "a3110a595da6a1d73c0259e4b277c2a506c9fd76ca6c83c199dc775943633a8d",
+          "owner_pull_request": 2,
+          "proposal_sha256": "1e066961165ae9f65f4afe9449ca0c9dd1bd9de8682e59fb3f07dd7cd83878b7"
+        },
+        "nonvacuity": "Every allowed pair of dimensions has a joint unit basis vector. Every such vector defines a trace one projection with a singleton ensemble. Every joint density matrix also has a finite spectral ensemble.",
+        "preparer": "site-publication-84b4568407fbd7f2474ce08ebdc753e6e4e00f6c",
+        "reviewer": "site-review-VHDXUjjIduNSAML2MWUZm8rwqrHLNb0VKdHxtnZnYpI",
+        "source_sha256": "b4d1ec38d5136c99f962ee1f374191abf73ed645e36e7620b3cd53d6153d76ff",
+        "target_digest": "a9269ef4bb2983b6c96dc707d890b40f629737ec3666f6f0bc5350d3b7811b51"
+      },
       "source": {
         "authors": [
           "A. S. Holevo",
@@ -35,7 +59,7 @@
         "revision": "84b4568407fbd7f2474ce08ebdc753e6e4e00f6c",
         "sha256": "b4d1ec38d5136c99f962ee1f374191abf73ed645e36e7620b3cd53d6153d76ff"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a9269ef4bb2983b6c96dc707d890b40f629737ec3666f6f0bc5350d3b7811b51"
     }
   }
