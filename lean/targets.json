@@ -32,11 +32,11 @@
         "locator": "arXiv:2609.12667v3, §3.1, p. 5, first paragraph, the finite-dimensional question. See also §1, p. 3, Eq. (5), the paragraph after Eq. (7), and footnote 2.",
         "path": "README.md",
         "prior_credit": "Holevo and Shirokov pose the finite-dimensional question in §3.1. Their Proposition 2 and Remark 3 cover pure states with equal nonzero Schmidt coefficients of Schmidt rank at least two. The fixed TrureTuring declaration D5.S3.Quantum.PureState.PureStateFormationSupportingFunctional.result proves the assertion for every pure state in finite dimensions.",
-        "revision": "b6f9bc598b5f97e08df2c748071c11753769844b",
-        "sha256": "168a8feb35d7394a24cf24a057a18c1b1aedc9c5d453bf56b2ab2e791de41d5a"
+        "revision": "84b4568407fbd7f2474ce08ebdc753e6e4e00f6c",
+        "sha256": "b4d1ec38d5136c99f962ee1f374191abf73ed645e36e7620b3cd53d6153d76ff"
       },
       "state": "preparing",
-      "target_digest": "7688190ca699e1bb154304a993970e123dc04c3b3e03edb7ef79cb3528ebc564"
+      "target_digest": "a9269ef4bb2983b6c96dc707d890b40f629737ec3666f6f0bc5350d3b7811b51"
     }
   }
 }
